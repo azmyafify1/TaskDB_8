@@ -1,0 +1,49 @@
+المقدمة
+
+أمر MERGE في SQL بيخلينا نعمل INSERT + UPDATE + DELETE في كود واحد.
+بنستخدمه لما نحب نحدّث جدول قديم ببيانات جديدة (مزامنة).
+
+Syntax
+MERGE target AS T
+USING source AS S
+ON T.id = S.id
+WHEN MATCHED THEN
+    UPDATE SET T.col = S.col
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT (id, col) VALUES (S.id, S.col)
+WHEN NOT MATCHED BY SOURCE THEN
+    DELETE;
+
+مثال قديم
+| ID | Name | Salary |
+| -- | ---- | ------ |
+| 1  | علي  | 5000   |
+| 2  | منى  | 6000   |
+
+Employees_Update (جديد):
+| ID | Name    | Salary |
+| -- | ------- | ------ |
+| 2  | منى علي | 6500   |
+| 3  | عمر     | 5500   |
+
+الكود:
+MERGE Employees AS T
+USING Employees_Update AS S
+ON T.ID = S.ID
+WHEN MATCHED THEN
+    UPDATE SET T.Name = S.Name, T.Salary = S.Salary
+WHEN NOT MATCHED BY TARGET THEN
+    INSERT (ID, Name, Salary) VALUES (S.ID, S.Name, S.Salary)
+WHEN NOT MATCHED BY SOURCE THEN
+    DELETE;
+النتيجة:
+
+منى اتعملها Update.
+
+عمر اتعمله Insert.
+
+علي اتمسح.
+
+ الخلاصة
+
+MERGE بيوفر وقت وبيخلي التعديلات كلها في أمر واحد بدل 3 أوامر.

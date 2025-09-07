@@ -1,0 +1,11 @@
+patient(UR_Number *primary key*,Email ,phone,Age,Medicare_Num,Addres,P_Name,Doctors_ID)
+
+Doctors(ID *primary key*,YearsExperience,phone,Name,Specialty,Email)
+
+Companies(CompanyName*primary key*,Address,phone)
+
+prescription(ID *primary key*,quantity,date ,Doctors_ID,patient_UR_Number)
+
+Drugs(ID *primary key*,drug_strength,trade_name,Companies_CompanyName) 
+
+Drugs_prescription(Drugs_ID,prescription_ID)
